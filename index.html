@@ -101,26 +101,21 @@ ul{margin:0;padding:0;list-style:none}
 /* Hero */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate}
 .hero-bg{position:absolute;inset:0;z-index:-2;background:
-  radial-gradient(60% 50% at 50% 62%,rgba(99,102,241,.28),transparent 70%),
+  radial-gradient(45% 50% at 26% 62%,rgba(99,102,241,.28),transparent 70%),
   radial-gradient(30% 30% at 78% 28%,rgba(34,211,238,.12),transparent 70%),
   radial-gradient(35% 35% at 18% 80%,rgba(99,102,241,.12),transparent 70%)}
 .hero-grid{position:absolute;inset:0;z-index:-2;background-image:linear-gradient(rgba(99,102,241,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.07) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(70% 60% at 50% 45%,#000 30%,transparent 80%);mask-image:radial-gradient(70% 60% at 50% 45%,#000 30%,transparent 80%)}
 .hero-name{position:absolute;left:0;right:0;top:var(--hero-name-top);z-index:-1;text-align:center;font:700 var(--hero-name-size)/.8 "Space Grotesk",sans-serif;letter-spacing:-.045em;text-transform:uppercase;white-space:nowrap;user-select:none;transform:scaleY(1.18);transform-origin:top;background:linear-gradient(180deg,rgba(241,245,249,.95) 0%,rgba(165,170,255,.55) 55%,rgba(99,102,241,.05) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-inner{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,28vw,400px) minmax(0,.6fr);align-items:end;gap:clamp(16px,2.5vw,40px);padding-top:calc(var(--hero-name-top) + var(--hero-name-size)*.3)}
-.portrait{position:relative;align-self:end;justify-self:center;width:100%}
+.hero-inner{position:relative;display:grid;grid-template-columns:clamp(300px,30vw,440px) minmax(0,1fr);align-items:end;gap:clamp(24px,4vw,64px);padding-top:calc(var(--hero-name-top) + var(--hero-name-size)*.3)}
+.portrait{position:relative;align-self:end;justify-self:start;width:100%}
 .portrait::before{content:"";position:absolute;left:50%;top:12%;width:120%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.55),rgba(34,211,238,.12) 55%,transparent 70%);filter:blur(30px);z-index:-1}
 .portrait img{width:100%;height:auto;filter:drop-shadow(0 0 1px rgba(165,170,255,.7)) drop-shadow(0 0 22px rgba(99,102,241,.35));-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 99%);mask-image:linear-gradient(180deg,#000 80%,transparent 99%)}
-.hero-copy{padding-bottom:clamp(40px,7vh,88px);max-width:450px}
-.hello{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;font-size:.875rem;font-weight:500;color:var(--text-2);padding:6px 14px 6px 10px;border-radius:999px;background:rgba(15,23,42,.7);box-shadow:var(--ring);margin-bottom:20px}
-.dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.18)}
-.hero-copy h1{font:600 clamp(1.5rem,1.1rem + 1.2vw,2.1rem)/1.2 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin-bottom:16px}
-.hero-copy h1 .sub{display:block;font:500 clamp(1rem,.95rem + .25vw,1.15rem)/1.4 Inter,sans-serif;letter-spacing:0;color:var(--muted);margin-top:8px}
-.hero-copy p{color:var(--text-2);margin-bottom:28px}
+.hero-copy{padding-bottom:clamp(48px,9vh,112px);max-width:540px;justify-self:end}
+.hero-copy h1{text-wrap:balance;font:600 clamp(1.4rem,1.1rem + 1vw,1.9rem)/1.25 Inter,sans-serif;letter-spacing:-.015em;margin-bottom:18px}
+.hero-copy h1 .hl{color:#818cf8}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.hero-copy p{color:var(--muted);font-size:clamp(1.05rem,1rem + .3vw,1.25rem);line-height:1.6;margin-bottom:32px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
-.hero-side{padding-bottom:clamp(40px,7vh,88px);justify-self:end;width:100%;max-width:280px;display:grid;gap:12px}
-.stat{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:var(--r-lg);background:rgba(15,23,42,.62);box-shadow:var(--ring);backdrop-filter:blur(10px)}
-.stat b{font:700 1.6rem/1 "Space Grotesk",sans-serif;letter-spacing:-.02em;min-width:66px}
-.stat span{font-size:.875rem;line-height:1.4;color:var(--muted)}
 .scroll-cue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;width:26px;height:42px;border-radius:14px;box-shadow:var(--ring)}
 .scroll-cue::after{content:"";position:absolute;left:50%;top:9px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--highlight);animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
@@ -254,10 +249,9 @@ footer{border-top:1px solid var(--border);padding-block:56px 32px;margin-top:cla
 /* Responsive */
 @media (max-width:1080px){
   .hero{min-height:auto}
-  .hero-inner{grid-template-columns:minmax(0,1fr) clamp(260px,36vw,360px);padding-top:calc(var(--hero-name-top) + var(--hero-name-size)*.45)}
+  .hero-inner{grid-template-columns:clamp(240px,38vw,340px) minmax(0,1fr);padding-top:calc(var(--hero-name-top) + var(--hero-name-size)*.4)}
   .hero-copy{max-width:none}
-  .hero-side{display:none}
-  .skills .card:nth-child(n){grid-column:span 3}
+    .skills .card:nth-child(n){grid-column:span 3}
   .skills .card:last-child{grid-column:1/-1}
 }
 @media (max-width:900px){
@@ -344,27 +338,20 @@ footer{border-top:1px solid var(--border);padding-block:56px 32px;margin-top:cla
   <div class="hero-name" aria-hidden="true">Vinuka</div>
 
   <div class="wrap hero-inner">
-    <div class="hero-copy">
-      <span class="hello"><span class="dot" aria-hidden="true"></span>Open to software engineering roles</span>
-      <h1 id="hero-title">Hi, I'm Vinuka Wijesinghe.<span class="sub">Software Engineer · Full-Stack &amp; Machine Learning</span></h1>
-      <p>Final-year Computer Science &amp; Engineering undergraduate at the University of Moratuwa. I enjoy owning problems end to end, from researching the right approach to shipping working software.</p>
-      <div class="btns">
-        <a class="btn btn-primary" href="#projects">View My Work <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-ghost" href="Vinuka_Wijesinghe_CV.pdf" download>Download CV <svg aria-hidden="true"><use href="#i-download"/></svg></a>
-      </div>
-    </div>
-
     <div class="portrait">
       <picture>
         <source srcset="images/portrait.webp" type="image/webp">
-        <img src="images/portrait.png" alt="Vinuka Wijesinghe presenting at the SDG Youth Challenge, ICBI 2026" width="520" height="944" fetchpriority="high">
+        <img src="images/portrait.png" alt="Vinuka Wijesinghe presenting at the SDG Youth Challenge, ICBI 2026" width="460" height="804" fetchpriority="high">
       </picture>
     </div>
 
-    <div class="hero-side" aria-label="At a glance">
-      <div class="stat"><b class="grad-text">3.72</b><span>CGPA<br>University of Moratuwa</span></div>
-      <div class="stat"><b class="grad-text">6 mo</b><span>SE Intern<br>Choreo Labs (WSO2)</span></div>
-      <div class="stat"><b class="grad-text">1</b><span>Published paper<br>ICATC 2026</span></div>
+    <div class="hero-copy">
+      <h1 id="hero-title"><span class="sr-only">Vinuka Wijesinghe, </span>Full-Stack Developer &amp; <span class="hl">Computer Vision</span> Researcher</h1>
+      <p>Final-year Computer Science &amp; Engineering undergraduate at the University of Moratuwa, building real-time collaborative tools and full-stack platforms, and training vision models that find people in rain, fog and darkness.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#projects">View My Work <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="Vinuka_Wijesinghe_CV.pdf" download><svg aria-hidden="true"><use href="#i-download"/></svg> Download CV</a>
+      </div>
     </div>
   </div>
 </section>
