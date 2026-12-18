@@ -1,13 +1,25 @@
 (function(){
   document.body.classList.remove('no-js');
 
-  // Technology marquee (home page only; duplicated for a seamless loop)
-  var track=document.getElementById('track');
-  if(track){
-    var tech=["Python","TypeScript","React","Next.js","Node.js","NestJS","FastAPI","PyTorch","Ultralytics YOLO","OpenCV","OpenVINO","Yjs","WebSockets","PostgreSQL","MongoDB","Docker","AWS","GitHub Actions","VS Code Extension API","Java","C++"];
-    var html=tech.map(function(t){return '<span>'+t+'</span>';}).join('');
-    track.innerHTML=html+html;
-  }
+  // Marquees (logos, projects): each list is cloned once for a seamless loop.
+  // Clones are hidden from assistive tech and taken out of the tab order.
+  document.querySelectorAll('[data-marquee]').forEach(function(track){
+    Array.prototype.slice.call(track.children).forEach(function(li){
+      var c=li.cloneNode(true);
+      c.setAttribute('aria-hidden','true');
+      c.querySelectorAll('a').forEach(function(a){a.tabIndex=-1;});
+      track.appendChild(c);
+    });
+  });
+
+  // Cursor spotlight on project cards
+  document.querySelectorAll('.pcard').forEach(function(card){
+    card.addEventListener('pointermove',function(e){
+      var r=card.getBoundingClientRect();
+      card.style.setProperty('--mx',(e.clientX-r.left)+'px');
+      card.style.setProperty('--my',(e.clientY-r.top)+'px');
+    });
+  });
 
   // Nav background on scroll
   var nav=document.getElementById('nav');
@@ -34,7 +46,4 @@
   } else {
     document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
   }
-
-  var year=document.getElementById('year');
-  if(year)year.textContent=new Date().getFullYear();
 })();
